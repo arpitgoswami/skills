@@ -62,8 +62,9 @@ consumer.
 ## Agents and routines
 
 - **Merges.** Subagents can't merge: the `land` skill stops them ("No user, no merge"), and the
-  permission classifier blocks a subagent's merge too. Subagents ship and bring a PR to `ready`;
-  the main session runs the merge.
+  permission classifier blocks a subagent's merge too. Subagents ship, bring a PR to `ready` and
+  catch it up; the session the user spoke to runs the merge itself (`land` step 1, `dependabot`
+  step 9).
 - **Cloud routines.** The claude.ai routine environment answers GraphQL with 403, so helpers a
   routine runs must use REST only (`dependabot.mjs` does). The job-log host is blocked there too:
   see [the Dependabot review routine's prompt](routines/dependabot-review.md).
