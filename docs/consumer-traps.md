@@ -6,19 +6,46 @@ hold for more than one consumer, so none of them belongs in a single repository'
 
 ## Setting up a consumer
 
-Found bootstrapping hopover (2026-11-24); each is GitHub's behavior, so it holds for every new
-consumer.
+Found bootstrapping hopover (2026-11-24) unless an entry says otherwise; each is GitHub's
+behavior, so it holds for every new consumer.
 
 - **CodeQL default setup accepts only languages on the default branch.** Enabling a language
   that is still only on the bootstrap branch, such as `actions` before the first workflow merges
   or `javascript-typescript` before `scripts/*.mjs` does, fails with HTTP 422, "One or more
   languages you selected are not present in the repository". Enable what `main` has, then add the
-  rest after the bootstrap merges. GitHub's language statistics can lag that merge by an hour or
-  more, and the 422 lasts until `gh api repos/<owner>/<repo>/languages` lists the language.
+  rest after the bootstrap merges, from the settings page in a consumer with Rust (next entry).
+  GitHub's language statistics can lag that merge by an hour or more, and the 422 lasts until
+  `gh api repos/<owner>/<repo>/languages` lists the language.
+- **CodeQL default setup's REST API has no `rust`.** Found bootstrapping RaceEngineerOverlays
+  (2026-11-25 and 2026-11-26). An explicit `languages` list containing `rust`, sent to
+  `PATCH repos/<owner>/<repo>/code-scanning/default-setup`, fails with HTTP 422, "`rust` is not a
+  possible value. Must be one of the following: actions, c-cpp, csharp, go, java-kotlin,
+  javascript-typescript, python, ruby, swift", although a configured setup reads `rust` back
+  among its languages.
+  - **First configuration:** leave `languages` out
+    (`{"state":"configured","query_suite":"default"}`), which configures every detected language,
+    Rust included. Default setup later added `actions` by itself, once the workflows reached
+    `main`.
+  - **Adding a language later** works only from the settings page: *Settings → Code security →
+    CodeQL analysis → Default setup → Edit configuration*, tick the new language and keep Rust.
+    Once setup is configured, a `PATCH` with no list is a no-op: it returns the previous setup
+    run's ID, leaves `languages` and `updated_at` unchanged, and does not re-detect languages. An
+    explicit list replaces the whole set, so one without `rust` turns Rust scanning off. Default
+    setup never added `javascript-typescript` by itself either, a day after the language
+    statistics listed it; why it added `actions` and not this is unknown. A script that sets up a
+    Rust consumer's CodeQL languages hands every change after the first configuration to the
+    settings page.
 - **A PR opened before CodeQL is set up is `BLOCKED` until its next push.** The `main` ruleset's
   code scanning rule needs a CodeQL analysis of the PR's head, and default setup analyzes a pull
   request only on a push. With every check green and no alerts, an empty commit on the branch
   starts the analysis.
+- **Requiring an unmerged PR's new checks blocks every other PR.** Found in this repository
+  (2026-11-25). A branch reports the jobs of the workflow it carries, so until it includes the PR
+  that adds the new check names, it reports only the old ones. A `main` ruleset that already
+  requires the new names leaves it waiting on checks that never report. Here the ruleset was
+  changed to require #117's checks (`Whitespace`, `Check (Linux, Node 22)` and the rest) before
+  #117 merged, and `land.mjs pr` read #118 as `missing-checks` until it did. Change the required
+  checks in the same step as the merge that introduces them, or after it.
 - **The release App must be installed before the ruleset can name it.** Creating the `main`
   ruleset with the App as its bypass actor fails with HTTP 422, "Actor release-stamper
   integration must be part of the ruleset source or owner organization", until the App is
