@@ -476,6 +476,11 @@ the best version, which keeps the catalog above short.
 **end-session**
 - Use the memory directory the harness supplies; never derive the slug (LB); with none named,
   skip the step. AR derived it, which CH, LB and PG warn against, until AR #455.
+- Memory stays on its machine (2026-11-27, #101): `~/.claude/projects/` does not sync between
+  machines. Claude names each project's folder after its absolute path, so the names differ by OS
+  and would not line up, and several memories hold machine-only facts (Windows shell traps).
+  Anything both machines need goes in a repository (`docs/agents/`) or in `~/.claude/CLAUDE.md`,
+  which is carried by hand.
 - Check the `gh` token's `project` scope before touching the board (VA); otherwise board writes fail
   silently.
 - List the private follow-up repo explicitly with `-R` (HV).
@@ -526,6 +531,11 @@ per-project install and the shared scripts are recorded under Architecture.
    skill is installed. Built 2026-10-27 with NC's `fix` and `check` modes and a scope (a diff range,
    a list of changes, or a full audit). It leaves its edits uncommitted and returns human actions
    to its caller, which runs the follow-up procedure once (CH: one agent publishes each).
+   **Amended 2026-11-27 (#101):** a scoped run fixes drift in a file its diff already changes, an
+   older claim the change did not cause included, and returns those fixes apart as "drift fixed
+   outside the change", which `open-pr` puts in the PR body under its own heading. The test is
+   whether the diff touches the file, not whether the fix is tiny. Drift in a file outside the
+   diff is still only reported, and becomes its own issue; a full audit is unchanged.
 6. **License: MIT**, at the root. `skills/handoff/LICENSE` keeps Matt Pocock's MIT notice (and
    `lets-go`'s too, if it also derives from his work), because a skill folder installs alone.
 7. **Layout:** skills in `skills/<name>/`; catalog in `settings/` with
