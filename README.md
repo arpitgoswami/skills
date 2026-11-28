@@ -49,6 +49,8 @@ from `scripts/` here, each with its test:
 | `stamp-changelog.mjs` | a repository with `Scheme: stamp-on-tag`, beside the two above | Run by the tag workflow: turns each merge's `changelog.d/` fragments, or its PR title, into its dated section and tags the merge commit. |
 
 To update another repository's checkout in one step, run `node scripts/consumer-sync.mjs <checkout>`
-from a clone of this repository: it re-runs the install commands there, copies each script above
-that every repository carries and each other one the checkout already has, and runs its
-`sync-agents.mjs`. It commits nothing.
+from a clone of this repository. It first removes each skill this repository retired where the
+checkout's lock still holds it from here, and moves each settings file renamed with one unless the
+new file exists (Decision 15 in `docs/design.md`). Then it re-runs the install commands there,
+copies each script above that every repository carries and each other one the checkout already
+has, and runs its `sync-agents.mjs`. It commits nothing.

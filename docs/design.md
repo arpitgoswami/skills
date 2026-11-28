@@ -15,10 +15,13 @@ installed here, joining the shared install command. `land` written 2026-11-21 (D
 (Decision 13, the `guard.md` catalog), a canonical script every consumer carries, which
 `sync-agents.mjs` registers as a hook. `test-prover`, `ci-triage` and `records-audit` written
 2026-11-23 (Decision 14, the `test-proof.md` catalog), with the board's
-`Due` field, and joined the shared install command the same way. speed-of-light (speed-of-light#3)
-and hopover (hopover#1) joined 2026-11-24, bootstrapped on TirelessInvest's layout and already on
-`stamp-on-tag`, so both take sync pull requests from the start. RaceEngineerOverlays
-(RaceEngineerOverlays#3) joined 2026-11-25, bootstrapped on speed-of-light's layout the same way.
+`Due` field, and joined the shared install command the same way. `ship` renamed `open-pr`
+2026-11-23 (Decision 15, #103, merged 2026-11-24); every consumer had taken it by 2026-11-28 (the
+`consumer-drift` report at `e6ddaab`). speed-of-light (speed-of-light#3) and hopover (hopover#1)
+joined 2026-11-24, bootstrapped on TirelessInvest's layout and already on `stamp-on-tag`, so both
+take sync pull requests from the start.
+RaceEngineerOverlays (RaceEngineerOverlays#3) joined 2026-11-25, bootstrapped on speed-of-light's
+layout the same way.
 `tldr` written 2026-11-26 (Decision 16), with no settings topic, and joined the shared install
 command, which each consumer takes at its next refresh. By 2026-11-27 every consumer had
 `what-next`, `land`, `dependabot`, `test-prover`, `ci-triage` and `records-audit` (the
@@ -28,7 +31,7 @@ LeaseBook, magic-agenda, RaceEngineerOverlays and speed-of-light.
 
 ## Goal
 
-Publish the skills the user wrote — `ship`, `land`, `dependabot`, `end-session`, `handoff`,
+Publish the skills the user wrote — `open-pr`, `land`, `dependabot`, `end-session`, `handoff`,
 `lets-go`, `docs-updater`, `what-next`, `test-prover`, `ci-triage`, `records-audit` and `tldr` —
 from this one repository, installable into any repository. Installing adapts a skill to its
 repository, but **by writing settings, not by editing the skill**: the skill body stays identical
@@ -227,7 +230,7 @@ implementations in the `ship` body — `per-merge` (AR, CH, GT, HV, MA, VA), `cu
 whose workflow tags each merge; CA, whose maintainer tags releases by hand), `none` (NC, PG) — and
 `Skipped tags` (`backfill` for CH, GT, HV, MA, VA; `roll up` for AR, with an **Ignore** list for
 legacy tags) carries the fourth. Extra headings and footer links are not
-settings: `ship` uses the headings the file already has and keeps an existing link footer in its
+settings: `open-pr` uses the headings the file already has and keeps an existing link footer in its
 own pattern. The bump always sets an exact `x.y.0` computed from the `origin/main` baseline (VA), so
 a re-run cannot advance twice; HV's and MA's relative `npm version minor|major` become that.
 
@@ -266,7 +269,7 @@ that AR's, GT's and NC's trigger matrices list, turned around per document) and 
 `ship-owned` (the changelog's sections and the version file) or `pinned` (a document another check
 fingerprints, such as AR's hash-pinned privacy matrix source). A **Never in public docs** list holds
 NC's and GT's private content kinds. `Drift probes` holds each agent file's "how to detect drift";
-`Docs validation` is read by docs-updater too. `ship` always runs `docs-updater`, so PG's inline
+`Docs validation` is read by docs-updater too. `open-pr` always runs `docs-updater`, so PG's inline
 list becomes its `Doc map`. `Generated-config check` (workspace) gains the regenerate command.
 
 | Setting | Found |
@@ -283,7 +286,7 @@ list becomes its `Doc map`. `Generated-config check` (workspace) gains the regen
 `settings/open-pr.md` holds `Fast checks` and `Issue link`. All 8 repositories
 with a `ship` define the same `<type>/<issue#>-<slug>` and `Closes`/`Part of` rule in
 `docs/agents/dev-flow.md`, so `Issue link` covers branch naming too. The PR body is not a setting:
-`ship` fills the repository's PR template and always adds the `Release level:` line (CH). NC's
+`open-pr` fills the repository's PR template and always adds the `Release level:` line (CH). NC's
 trigger table and PG's impact flags go under `Hook: before PR`. LB's and PG's linkage warnings are
 in the body, warn-only, using `Board` and `Private issue repository`. Since Wave 4 `Issue link`
 has a default, taken from the `dev-flow` topic, and its heading is written only for `none`.
@@ -365,14 +368,14 @@ guard by hand on every fix to see its test fail.
 
 Added in Wave 4 (see Second survey): `settings/dev-flow.md` and `settings/triage-labels.md` give
 each repository's file its shared defaults, and `settings/agents-md.md` holds the `AGENTS.md` blocks,
-with no settings file of its own. `ship` installs all three; `end-session` and `records-audit`
+with no settings file of its own. `open-pr` installs all three; `end-session` and `records-audit`
 install `triage-labels` too, and `what-next` `dev-flow`, `triage-labels` and `handoffs`.
 
 ### `docs/agents/guard.md` — read by `scripts/guard.mjs`, no skill
 
 As built (2026-11-23, Decision 13): `settings/guard.md` holds `Deny commands`, `Ask commands` and
 `Protected paths`, each `none` or regex bullets with a reason, defaulting to none. No skill reads
-it, so no first run proposes it, as with `AGENTS.md blocks`; `ship` installs the definition so it
+it, so no first run proposes it, as with `AGENTS.md blocks`; `open-pr` installs the definition so it
 reaches every repository. Each repository's file is written from its `Dev stack` **Never run**
 commands and its `Never-remove paths` (both in `workspace.md`). `Git wrappers` (2026-11-26,
 skills#92) lists the command prefixes that run Git with the words after them: causet routes
