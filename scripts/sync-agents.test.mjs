@@ -155,9 +155,17 @@ const noWrites = /Do not create, edit or delete files/;
 // Codex runs a subagent in its parent's sandbox and ignores `sandbox_mode` in a custom agent file,
 // so no agent gets the line; a read-only one is told in its instructions instead.
 test("only an agent whose tool list names no writing tool is told not to write", () => {
-  for (const tools of ["tools: Read, Edit\n", "tools: [Write]\n", ""]) {
+  const writers = [
+    "tools: Read, Edit\n",
+    "tools: [Write]\n",
+    "tools: Read, MultiEdit\n",
+    "tools: [Read, NotebookEdit]\n",
+    "",
+  ];
+  for (const tools of writers) {
     const toml = renderCodexAgent("a.md", md(tools));
     assert.doesNotMatch(toml, noWrites, tools);
+    assert.doesNotMatch(toml, /sandbox_mode/, tools);
     assert.match(toml, /^developer_instructions = '''\nBody'''$/m, tools);
   }
   for (const tools of ["tools: [Read, Grep]\n", "tools: Read, Bash\n"]) {
