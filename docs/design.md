@@ -539,6 +539,13 @@ per-project install and the shared scripts are recorded under Architecture.
    outside the change", which `open-pr` puts in the PR body under its own heading. The test is
    whether the diff touches the file, not whether the fix is tiny. Drift in a file outside the
    diff is still only reported, and becomes its own issue; a full audit is unchanged.
+   **Amended 2026-11-28 (#151):** that drift is filed, not left in a report. `open-pr`, before the
+   PR opens, and `end-session`, from each of its runs, run the **Filing drift** procedure in
+   `settings/issue-tracker.md`: one `documentation`, `ready-for-agent` record per destination and
+   run, reconciled against existing records first, recorded as `New work` says, and a companion
+   document's drift only as an issue in the private tracker. A PR names it "filed #n", never with
+   a closing keyword. `owner-only` drift is a human follow-up instead. A scoped `docs-updater` run
+   on its own still only reports.
 6. **License: MIT**, at the root. `skills/handoff/LICENSE` keeps Matt Pocock's MIT notice (and
    `lets-go`'s too, if it also derives from his work), because a skill folder installs alone.
 7. **Layout:** skills in `skills/<name>/`; catalog in `settings/` with
