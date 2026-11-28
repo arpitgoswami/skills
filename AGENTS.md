@@ -45,9 +45,10 @@ configured, or installed.
   The other scripts (`build-settings`, `self-install`, `consumer-drift`, `consumer-sync`) run only
   here.
 - `scripts/guard.mjs` is a Claude Code hook (Decision 13 in `docs/design.md`), registered in
-  `.claude/settings.json` by `sync-agents.mjs`, which writes only its two entries there. It runs in
-  this repository too, so an edit to `.claude/skills/` or `.agents/skills/` is denied: edit
-  `skills/` and run `npm run build`.
+  `.claude/settings.json` by `sync-agents.mjs`. That merges its two entries there and, when that
+  changes the file, re-prints the whole file the way Prettier and Biome print JSON at the
+  repository's width; an unchanged file keeps its bytes. It runs in this repository too, so an
+  edit to `.claude/skills/` or `.agents/skills/` is denied: edit `skills/` and run `npm run build`.
 - `settings/agents-md.md` also holds the `mattpocock/skills` snapshot every consumer installs: its
   commit and skill list are in the `shared-skills` block's install command.
 - A skill's helper script (`skills/handoff/handoff-map.mjs`, `skills/end-session/board.mjs`,

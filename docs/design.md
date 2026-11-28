@@ -683,6 +683,13 @@ per-project install and the shared scripts are recorded under Architecture.
       `/dependabot` never merges: it reviews, and on the user's word posts the verdicts, pushes a
       known fix and hands the PRs the user names to `/land`. The scheduled run reviews and posts
       only.
+    - **The merge runs in the session the user spoke to** (2026-11-28, #94). On 2026-11-22 and
+      2026-11-23 a session handed PRs the user had named for merging to subagents, and the
+      permission classifier refused each subagent's merge: the user's word to merge is given to
+      the session the user spoke to, and a subagent has none. `land` already stopped a subagent
+      before its merge step. Now `land`'s step 1 and `dependabot`'s step 9 also tell the
+      delegating session to run the merge itself: reading and catching up may go to a subagent,
+      the merge never does.
     - **Each repository's facts in that repository.** Its profile becomes
       `docs/agents/dependabot.md` (the `dependabot` catalog); the procedure is the skill body.
       The scheduled review's prompt shrinks to running the installed skill in each repository's
