@@ -1,3 +1,5 @@
+<img src="docs/assets/icon.svg" width="72" height="72" alt="">
+
 # skills
 
 Agent skills shared across jwh3times repositories, for Claude Code and Codex. Each skill's body is
